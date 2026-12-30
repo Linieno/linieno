@@ -18,4 +18,4 @@ The first version of linieno.com.
 - Not yet checked: Safari and Firefox, the real Cloudflare deployment (redirect, headers, 404 page). These are checked on the preview before going live.
 
 **Undo**
-Re-deploy the previous version from Cloudflare (Workers → linieno-website → Deployments → roll back), or revert the merge and approve the deploy.
+Roll back in Cloudflare (Workers & Pages → linieno-website → Deployments), or revert the merge through a pull request.

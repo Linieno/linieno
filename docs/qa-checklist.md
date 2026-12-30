@@ -4,7 +4,7 @@ Extend this list whenever a bug is found (policy: `claude/dev-release-policy.md`
 
 ## Website – before going live
 - [ ] Automated checks green (links, outside requests, inline styles/scripts, HTML validation).
-- [ ] Preview opened on a phone and a computer.
+- [ ] Cloudflare preview link (on the pull request) opened on a phone and a computer.
 - [ ] Logo, tagline, headline, text, email and disclosure fade in once, element by element.
 - [ ] Network draws, stops appear, holds ~3 s, disappears, repeats.
 - [ ] With "reduce motion" on (macOS: Accessibility → Display; iPhone: Accessibility → Motion): everything visible and still.

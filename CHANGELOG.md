@@ -12,4 +12,4 @@ One section per part. Versions follow `major.minor.patch`.
 - Inter served from linieno.com (no Google Fonts); no cookies, analytics or outside requests.
 - Security headers: Content-Security-Policy without inline styles or scripts, HSTS, no framing.
 - `www.linieno.com` redirects to `linieno.com`.
-- Hosting on Cloudflare Workers; preview and deploy workflows with approval steps.
+- Hosting on Cloudflare Workers, deployed by Cloudflare Workers Builds (previews for branches, production from `main`).

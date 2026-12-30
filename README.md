@@ -9,13 +9,13 @@
 | `website/` | linieno.com: holding page, privacy page | 0.1.0 – in review |
 | `docs/` | Release notes, decision records (ADRs), QA checklist | |
 | `tools/` | Checks used by the automated tests | |
-| `.github/workflows/` | Checks, website preview and deploy | |
+| `.github/workflows/` | Automated checks on every pull request | |
 
 Coming next (specs in progress): the transit backend, the setup portal and the software for Linieno boards.
 
 ## How changes are made
 
-Every change goes through a pull request: automated checks run, a preview is uploaded (after approval), the change is reviewed and merged, and going live needs a second approval in GitHub. Nothing reaches linieno.com without the owner's approval. See `docs/qa-checklist.md`.
+Every change goes through a pull request: automated checks run and Cloudflare builds a preview of the branch. Merging to `main` puts the change live, and `main` only accepts pull requests approved by the owner. Nothing reaches linieno.com without that approval. See `docs/qa-checklist.md`.
 
 ## Website
 

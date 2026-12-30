@@ -26,4 +26,9 @@ cd website/public && python3 -m http.server 8000
 Then open http://localhost:8000 (the 404 page and the www redirect only work on Cloudflare).
 
 ## Deploy
-Only through GitHub: a pull request uploads a preview after approval; merging to `main` deploys to linieno.com after a second approval.
+Cloudflare Workers Builds is connected to this repository (root directory `website`):
+
+- every branch other than `main` gets a preview version (`npx wrangler versions upload`), with its link shown on the pull request;
+- merging to `main` deploys to linieno.com (`npx wrangler deploy`).
+
+`main` accepts only pull requests approved by the owner, so going live always needs that approval.
