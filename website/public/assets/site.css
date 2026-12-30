@@ -1,0 +1,230 @@
+/* Linieno website – brand tokens from brand/linieno-brand-system.md (§4, §5, §10). */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 400; font-display: swap; src: url("/assets/fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 500; font-display: swap; src: url("/assets/fonts/inter-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 600; font-display: swap; src: url("/assets/fonts/inter-latin-600-normal.woff2") format("woff2"); }
+
+:root {
+  --ln-ink: #14282E;
+  --ln-signal: #D4F34A;
+  --ln-signal-hover: #E1FA71;
+  --ln-paper: #F5F6F2;
+  --ln-silver: #B5C4C1;
+  --ln-font-ui: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--ln-ink); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--ln-ink);
+  color: var(--ln-paper);
+  font-family: var(--ln-font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ln-signal); text-underline-offset: 3px; }
+a:hover { color: var(--ln-signal-hover); }
+a:focus-visible { outline: 2px solid var(--ln-signal); outline-offset: 3px; border-radius: 2px; }
+
+/* ---------- Holding page ---------- */
+.hold {
+  min-height: 100vh;
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+}
+.hold__text {
+  flex: 0 0 600px;
+  padding: 72px 64px 48px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+}
+.brand { display: flex; flex-direction: column; gap: 4px; }
+.brand__logo { display: block; width: 250px; height: 67px; }
+/* 20px Inter Medium has the logotype's ink width (242px); keep in step if the logo size changes. */
+.brand__tag {
+  margin: 0;
+  padding-left: 4px;
+  font-size: 20px;
+  line-height: 1.15;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--ln-silver);
+}
+.intro { display: flex; flex-direction: column; gap: 20px; }
+.intro h1 {
+  margin: 0;
+  max-width: 430px;
+  font-size: 64px;
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.intro p { margin: 0; max-width: 420px; font-size: 18px; line-height: 1.5; color: var(--ln-silver); }
+.intro a { align-self: flex-start; font-size: 16px; font-weight: 500; }
+.legal { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ln-silver); }
+.legal a { color: var(--ln-silver); }
+.hold__art {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 48px 48px 48px 0;
+  min-width: 0;
+}
+.hold__art svg { width: 100%; max-width: 620px; height: auto; }
+
+/* Entrance: whole elements fade up, one after another. */
+@keyframes ln-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.ln-in { animation: ln-in .8s cubic-bezier(.2, .7, .2, 1) both; }
+
+/* Network loop (16 s): lines draw, stops pop in random order, ~3 s hold, stops shrink, lines retract. */
+@keyframes ln-draw { 0% { stroke-dashoffset: 1; } 18% { stroke-dashoffset: 0; } 80% { stroke-dashoffset: 0; } 92%, 100% { stroke-dashoffset: -1; } }
+@keyframes ln-pop { 0%, 20% { transform: scale(0); } 25% { transform: scale(1.3); } 28%, 62% { transform: scale(1); } 66%, 100% { transform: scale(0); } }
+.ln-path { fill: none; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; animation: ln-draw 16s cubic-bezier(.45, 0, .2, 1) infinite both; }
+.ln-stop { transform-box: fill-box; transform-origin: center; animation: ln-pop 16s cubic-bezier(.3, 1.3, .6, 1) infinite both; }
+.ln-hub { fill: var(--ln-paper); stroke: var(--ln-ink); stroke-width: 3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ln-in, .ln-path, .ln-stop { animation: none; }
+}
+
+/* Tablet and phone: logo and text first, network underneath, disclosure last. */
+@media (max-width: 1080px) {
+  .hold { flex-direction: column; }
+  .hold__text { display: contents; }
+  .brand { order: 1; padding: 48px 32px 0; }
+  .intro { order: 2; padding: 48px 32px 0; }
+  .hold__art { order: 3; padding: 32px; }
+  .legal { order: 4; padding: 0 32px 40px; }
+}
+@media (max-width: 560px) {
+  .brand { padding: 40px 20px 0; }
+  .intro { padding: 40px 20px 0; }
+  .intro h1 { font-size: 40px; max-width: 290px; }
+  .intro p { font-size: 16px; }
+  .hold__art { padding: 24px 20px; }
+  .legal { padding: 0 20px 32px; }
+}
+
+/* ---------- Text pages (privacy, not found) ---------- */
+.page { max-width: 720px; margin: 0 auto; padding: 56px 24px 72px; }
+.page__home { display: inline-block; margin-bottom: 48px; }
+.page__home svg { display: block; width: 150px; height: 40px; }
+.page h1 { margin: 0 0 8px; font-size: 40px; line-height: 1.15; font-weight: 600; letter-spacing: -0.025em; }
+.page h2 { margin: 40px 0 12px; font-size: 22px; line-height: 1.3; font-weight: 600; letter-spacing: -0.015em; }
+.page p, .page li { font-size: 16px; line-height: 1.6; color: var(--ln-silver); }
+.page strong { color: var(--ln-paper); font-weight: 600; }
+.page ul { padding-left: 20px; }
+.page .meta { margin: 0 0 32px; font-size: 14px; }
+
+/* Animation timing (kept out of the HTML so the Content-Security-Policy can forbid inline styles). */
+.d1{animation-delay:.1s}.d2{animation-delay:.2s}.d3{animation-delay:.3s}.d4{animation-delay:.45s}.d5{animation-delay:.6s}.d6{animation-delay:.75s}
+.net path:nth-of-type(1){animation-delay:0.60s}
+.net path:nth-of-type(2){animation-delay:0.85s}
+.net path:nth-of-type(3){animation-delay:1.10s}
+.net path:nth-of-type(4){animation-delay:1.35s}
+.net path:nth-of-type(5){animation-delay:1.60s}
+.net circle:nth-of-type(1){animation-delay:1.78s}
+.net circle:nth-of-type(2){animation-delay:2.06s}
+.net circle:nth-of-type(3){animation-delay:3.00s}
+.net circle:nth-of-type(4){animation-delay:1.81s}
+.net circle:nth-of-type(5){animation-delay:1.92s}
+.net circle:nth-of-type(6){animation-delay:2.13s}
+.net circle:nth-of-type(7){animation-delay:1.08s}
+.net circle:nth-of-type(8){animation-delay:1.93s}
+.net circle:nth-of-type(9){animation-delay:2.24s}
+.net circle:nth-of-type(10){animation-delay:2.66s}
+.net circle:nth-of-type(11){animation-delay:0.84s}
+.net circle:nth-of-type(12){animation-delay:1.39s}
+.net circle:nth-of-type(13){animation-delay:0.84s}
+.net circle:nth-of-type(14){animation-delay:2.71s}
+.net circle:nth-of-type(15){animation-delay:2.40s}
+.net circle:nth-of-type(16){animation-delay:0.71s}
+.net circle:nth-of-type(17){animation-delay:3.15s}
+.net circle:nth-of-type(18){animation-delay:3.11s}
+.net circle:nth-of-type(19){animation-delay:2.30s}
+.net circle:nth-of-type(20){animation-delay:2.20s}
+.net circle:nth-of-type(21){animation-delay:1.01s}
+.net circle:nth-of-type(22){animation-delay:0.64s}
+.net circle:nth-of-type(23){animation-delay:1.97s}
+.net circle:nth-of-type(24){animation-delay:0.75s}
+.net circle:nth-of-type(25){animation-delay:1.09s}
+.net circle:nth-of-type(26){animation-delay:1.23s}
+.net circle:nth-of-type(27){animation-delay:0.68s}
+.net circle:nth-of-type(28){animation-delay:1.81s}
+.net circle:nth-of-type(29){animation-delay:1.75s}
+.net circle:nth-of-type(30){animation-delay:2.79s}
+.net circle:nth-of-type(31){animation-delay:1.95s}
+.net circle:nth-of-type(32){animation-delay:2.26s}
+.net circle:nth-of-type(33){animation-delay:1.90s}
+.net circle:nth-of-type(34){animation-delay:2.32s}
+.net circle:nth-of-type(35){animation-delay:1.79s}
+.net circle:nth-of-type(36){animation-delay:1.32s}
+.net circle:nth-of-type(37){animation-delay:3.19s}
+.net circle:nth-of-type(38){animation-delay:3.19s}
+.net circle:nth-of-type(39){animation-delay:2.78s}
+.net circle:nth-of-type(40){animation-delay:2.44s}
+.net circle:nth-of-type(41){animation-delay:1.42s}
+.net circle:nth-of-type(42){animation-delay:1.20s}
+.net circle:nth-of-type(43){animation-delay:1.35s}
+.net circle:nth-of-type(44){animation-delay:0.78s}
+.net circle:nth-of-type(45){animation-delay:2.59s}
+.net circle:nth-of-type(46){animation-delay:1.64s}
+.net circle:nth-of-type(47){animation-delay:2.80s}
+.net circle:nth-of-type(48){animation-delay:1.60s}
+.net circle:nth-of-type(49){animation-delay:3.09s}
+.net circle:nth-of-type(50){animation-delay:2.80s}
+.net circle:nth-of-type(51){animation-delay:0.60s}
+.net circle:nth-of-type(52){animation-delay:1.15s}
+.net circle:nth-of-type(53){animation-delay:2.97s}
+.net circle:nth-of-type(54){animation-delay:1.82s}
+.net circle:nth-of-type(55){animation-delay:3.15s}
+.net circle:nth-of-type(56){animation-delay:1.63s}
+.net circle:nth-of-type(57){animation-delay:0.79s}
+.net circle:nth-of-type(58){animation-delay:2.24s}
+.net circle:nth-of-type(59){animation-delay:2.62s}
+.net circle:nth-of-type(60){animation-delay:1.30s}
+.net circle:nth-of-type(61){animation-delay:0.83s}
+.net circle:nth-of-type(62){animation-delay:1.46s}
+.net circle:nth-of-type(63){animation-delay:3.11s}
+.net circle:nth-of-type(64){animation-delay:2.57s}
+.net circle:nth-of-type(65){animation-delay:0.91s}
+.net circle:nth-of-type(66){animation-delay:1.24s}
+.net circle:nth-of-type(67){animation-delay:0.86s}
+.net circle:nth-of-type(68){animation-delay:0.76s}
+.net circle:nth-of-type(69){animation-delay:2.67s}
+.net circle:nth-of-type(70){animation-delay:1.06s}
+.net circle:nth-of-type(71){animation-delay:2.05s}
+.net circle:nth-of-type(72){animation-delay:1.76s}
+.net circle:nth-of-type(73){animation-delay:1.10s}
+.net circle:nth-of-type(74){animation-delay:2.50s}
+.net circle:nth-of-type(75){animation-delay:0.94s}
+.net circle:nth-of-type(76){animation-delay:2.27s}
+.net circle:nth-of-type(77){animation-delay:0.90s}
+.net circle:nth-of-type(78){animation-delay:1.69s}
+.net circle:nth-of-type(79){animation-delay:1.15s}
+.net circle:nth-of-type(80){animation-delay:1.30s}
+.net circle:nth-of-type(81){animation-delay:3.12s}
+.net circle:nth-of-type(82){animation-delay:2.69s}
+.net circle:nth-of-type(83){animation-delay:1.39s}
+.net circle:nth-of-type(84){animation-delay:2.90s}
+.net circle:nth-of-type(85){animation-delay:1.15s}
+.net circle:nth-of-type(86){animation-delay:1.63s}
+.net circle:nth-of-type(87){animation-delay:2.82s}
+.net circle:nth-of-type(88){animation-delay:2.27s}
+.net circle:nth-of-type(89){animation-delay:0.86s}
+.net circle:nth-of-type(90){animation-delay:3.17s}
+.net circle:nth-of-type(91){animation-delay:1.15s}
+.net circle:nth-of-type(92){animation-delay:1.27s}
+.net circle:nth-of-type(93){animation-delay:2.61s}
+.net circle:nth-of-type(94){animation-delay:1.46s}
+.net circle:nth-of-type(95){animation-delay:1.37s}
+.net circle:nth-of-type(96){animation-delay:0.79s}
+.net circle:nth-of-type(97){animation-delay:0.83s}
+.net circle:nth-of-type(98){animation-delay:2.12s}
+.net circle:nth-of-type(99){animation-delay:1.23s}

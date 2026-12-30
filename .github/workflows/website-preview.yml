@@ -1,0 +1,36 @@
+# Uploads a preview version of the website for a pull request (not live).
+# The "preview" environment requires Krisztian's approval before this job can use the Cloudflare key.
+name: Website preview
+
+on:
+  pull_request:
+    paths: ["website/**", ".github/workflows/website-*.yml"]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  preview:
+    # Only branches of this repository, never forks (they get no secrets).
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    environment: preview
+    steps:
+      - uses: actions/checkout@v4
+      - name: Upload preview version
+        id: upload
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: website
+          command: versions upload --message "PR #${{ github.event.pull_request.number }}"
+      - name: Post the preview link on the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTPUT: ${{ steps.upload.outputs.command-output }}
+        run: |
+          url=$(printf '%s\n' "$OUTPUT" | grep -Eo 'https://[^ ]+\.workers\.dev' | tail -1)
+          echo "Preview: ${url:-not found, see the job log}" >> "$GITHUB_STEP_SUMMARY"
+          gh pr comment ${{ github.event.pull_request.number }} --body "Preview (not live): ${url:-see the job log}"
