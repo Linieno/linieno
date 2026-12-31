@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="logo-title logo-description" fill-rule="evenodd">
+  <title id="logo-title">Linieno avatar</title>
+  <desc id="logo-description">Curved li monogram in Signal Lime on a full-bleed Rail Ink square, centered for circular cropping.</desc>
+  <rect width="1024" height="1024" fill="#14282E"/>
+  <g fill="#D4F34A" transform="translate(258.83 177.12) scale(0.92)">
+    <path id="letter-l" d="M130 128 H232 V491 C232 506 240 511 257 511 H272 V595 C252 598 228 599 207 597 C163 593 130 576 130 518 Z"/>
+    <path id="letter-i" d="M305 243 H413 V595 H305 Z"/>
+    <path id="dot-i" d="M298 128 H420 V192 H298 Z"/>
+  </g>
+</svg>

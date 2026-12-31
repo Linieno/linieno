@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2172" height="724" viewBox="0 0 2172 724" role="img" aria-labelledby="logo-title logo-description" fill-rule="evenodd">
+  <title id="logo-title">Linieno wordmark</title>
+  <desc id="logo-description">Original Rhythm lowercase wordmark: curved l, rectangular lime i-dots and Rail Ink letters. Transparent background.</desc>
+  <g fill="#14282E">
+    <path id="letter-l" d="M130 128 H232 V491 C232 506 240 511 257 511 H272 V595 C252 598 228 599 207 597 C163 593 130 576 130 518 Z"/>
+    <path id="letter-i-first" d="M305 243 H413 V595 H305 Z"/>
+    <path id="letter-n-first" d="M449 243 H546 L548 291 C578 254 610 236 652 236 C730 233 785 285 785 374 V595 H678 V390 C678 350 656 328 620 328 C583 328 552 357 552 397 V595 H449 Z"/>
+    <path id="letter-i-second" transform="translate(522 0)" d="M305 243 H413 V595 H305 Z"/>
+    <path id="letter-e" d="M1136 235 C1242 235 1312 311 1312 421 V446 H1064 C1068 491 1100 521 1142 521 C1173 521 1196 508 1213 483 H1308 C1293 553 1225 604 1136 604 C1032 604 961 526 961 420 C961 315 1034 235 1136 235 Z M1064 382 H1212 C1206 344 1178 318 1139 318 C1101 318 1070 344 1064 382 Z"/>
+    <path id="letter-n-second" transform="translate(884 0)" d="M449 243 H546 L548 291 C578 254 610 236 652 236 C730 233 785 285 785 374 V595 H678 V390 C678 350 656 328 620 328 C583 328 552 357 552 397 V595 H449 Z"/>
+    <path id="letter-o" d="M1870 234 C1972 234 2050 315 2050 421 C2050 527 1972 608 1870 608 C1768 608 1690 527 1690 421 C1690 315 1768 234 1870 234 Z M1870 327 C1917 327 1952 366 1952 421 C1952 476 1917 515 1870 515 C1823 515 1788 476 1788 421 C1788 366 1823 327 1870 327 Z"/>
+  </g>
+  <g fill="#D4F34A">
+    <path id="dot-first" d="M298 128 H420 V192 H298 Z"/>
+    <path id="dot-second" transform="translate(522 0)" d="M298 128 H420 V192 H298 Z"/>
+  </g>
+</svg>
