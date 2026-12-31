@@ -1,4 +1,4 @@
-### Website 0.1.0 – holding page
+### Website 0.1.0 – holding page (released 2026-12-31)
 
 The first version of linieno.com.
 
@@ -15,7 +15,8 @@ The first version of linieno.com.
 **Checked**
 - Automated: links, no outside requests, no inline styles or scripts, HTML validation.
 - In Chrome at 1440×900 (desktop) and 390×844 (phone), with motion on and off; privacy page at 1280 wide.
-- Not yet checked: Safari and Firefox, the real Cloudflare deployment (redirect, headers, 404 page). These are checked on the preview before going live.
+- Live on linieno.com since 2026-12-31: the page, privacy link and the error for missing addresses confirmed.
+- Released without a branch preview (Cloudflare's beta Previews did not pick up our configuration). Still to check on the live site: Safari and Firefox, the www redirect, security headers.
 
 **Undo**
 Roll back in Cloudflare (Workers & Pages → linieno-website → Deployments), or revert the merge through a pull request.
