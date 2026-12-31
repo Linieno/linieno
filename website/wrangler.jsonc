@@ -14,8 +14,10 @@
     { "pattern": "linieno.com", "custom_domain": true },
     { "pattern": "www.linieno.com", "custom_domain": true }
   ],
-  // Preview links for pull requests (wrangler versions upload) need workers.dev.
+  // Preview links for branches need workers.dev. Cloudflare Workers Builds runs
+  // `npx wrangler preview` for non-production branches, which requires a `previews` block.
   "workers_dev": true,
   "preview_urls": true,
+  "previews": {},
   "observability": { "enabled": false }
 }

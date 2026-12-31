@@ -28,7 +28,7 @@ Then open http://localhost:8000 (the 404 page and the www redirect only work on 
 ## Deploy
 Cloudflare Workers Builds is connected to this repository (root directory `website`):
 
-- every branch other than `main` gets a preview version (`npx wrangler versions upload`), with its link shown on the pull request;
+- every branch other than `main` gets a preview (`npx wrangler preview`, enabled by the `previews` block in `wrangler.jsonc`), with its link shown on the pull request;
 - merging to `main` deploys to linieno.com (`npx wrangler deploy`).
 
 `main` accepts only pull requests approved by the owner, so going live always needs that approval.
